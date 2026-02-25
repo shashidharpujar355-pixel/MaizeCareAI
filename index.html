@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MaizeCare AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌽 MaizeCare AI</h1>
+    <p>Smart Crop Disease Detection System</p>
+
+    <div class="upload-box" id="upload-box">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <p>Drag & Drop Image Here</p>
+        <button onclick="document.getElementById('fileInput').click()">
+            Choose Image
+        </button>
+    </div>
+
+    <div class="preview">
+        <img id="previewImage" src="">
+    </div>
+
+    <button class="predict-btn" onclick="predictImage()">
+        Predict Disease
+    </button>
+
+    <div class="result-card" id="resultCard">
+        <h2>Prediction Result</h2>
+        <p id="resultText"></p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
